@@ -1,0 +1,30 @@
+{
+  "short": "北投和璟",
+  "lon": 116.714707,
+  "lat": 39.938405,
+  "area": "通州 · 宋庄",
+  "preferred": "14",
+  "paint": [
+    "#b5a698",
+    "#c3a27f",
+    "#48362e",
+    "#e2c5a2",
+    "#e1d6c9"
+  ],
+  "kind": "住宅南立面与鸟瞰效果图",
+  "note": "按设计效果图提取暖米色石材、香槟铜框、深棕色基座、通长开敞阳台和密竖栏杆。约每三层一道横梁，屋顶为通透竖格栅及圆角檐口。未以竣工实拍核验。",
+  "links": [
+    [
+      "塔楼南面",
+      "https://loupanw.soufunimg.com/viewimage/housepic/20260716/3359e415-8cf9-4c0b-8329-ee3ae7d2dd64/1400x1050.jpg?t=1"
+    ],
+    [
+      "鸟瞰",
+      "https://loupanw.soufunimg.com/viewimage/housepic/20260716/14acfed5-c021-490b-babc-05ee9aedeb2f/1400x1050.jpg?t=1"
+    ],
+    [
+      "西侧",
+      "https://loupanw.soufunimg.com/viewimage/housepic/20260716/eb4b3781-364d-4588-a6db-efcd9b74a4aa/1400x1050.jpg?t=1"
+    ]
+  ]
+}

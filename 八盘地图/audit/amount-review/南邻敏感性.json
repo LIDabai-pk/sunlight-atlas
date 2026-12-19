@@ -1,0 +1,51 @@
+{
+  "hash": "30b120807bfb0505cfd35e9a2a19ab1ca7426fdefa09a860d6f26d98393e8a89",
+  "results": [
+    {
+      "pitch": null,
+      "changes": 293,
+      "min": 0,
+      "max": 201,
+      "example": [
+        "13",
+        1,
+        6,
+        349,
+        550
+      ]
+    },
+    {
+      "pitch": 2.7,
+      "changes": 156,
+      "min": 0,
+      "max": 110,
+      "example": [
+        "10",
+        3,
+        2,
+        245,
+        355
+      ]
+    },
+    {
+      "pitch": 2.8,
+      "changes": 0,
+      "min": 0,
+      "max": 0,
+      "example": null
+    },
+    {
+      "pitch": 3,
+      "changes": 173,
+      "min": -125,
+      "max": 0,
+      "example": [
+        "10",
+        4,
+        2,
+        359,
+        234
+      ]
+    }
+  ]
+}

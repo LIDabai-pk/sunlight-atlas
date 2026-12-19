@@ -1,0 +1,34 @@
+{
+  "short": "和樾玉鸣",
+  "lon": 116.28678,
+  "lat": 40.036452,
+  "area": "海淀 · 功德寺",
+  "preferred": "8",
+  "paint": [
+    "#e0d6c5",
+    "#b19b77",
+    "#3b4446",
+    "#f6edde",
+    "#ddd7cb"
+  ],
+  "kind": "项目图集与立面参考",
+  "note": "参考立面图及园林展示画面，采用浅香槟竖框、深灰窗框和连续落地窗，突出中部宽窗。材质、分缝与实楼色差待核。",
+  "links": [
+    [
+      "住宅立面",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2025_03/08/7815007a-118d-4578-b834-8877348e72af/1400x1050.jpg?t=1"
+    ],
+    [
+      "门窗与挑檐",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2025_02/25/c4311d44-17da-409f-838c-2f386a6dd7c9/1400x1050.jpg?t=1"
+    ],
+    [
+      "庭院实景参考",
+      "https://loupanw.soufunimg.com/viewimage/housepic/20260603/741d031d-d195-4575-9747-0bdfc481e6fe/1400x1050.jpg?t=1"
+    ],
+    [
+      "项目相册",
+      "https://newhouse.fang.com/loupan/1010196319/photo.htm"
+    ]
+  ]
+}

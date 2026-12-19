@@ -1,0 +1,751 @@
+{
+  "全部区域": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 303,
+    "rows": [
+      {
+        "position": 1,
+        "name": "北京城建·龙樾海序",
+        "sales": 881,
+        "code": "1010203853"
+      },
+      {
+        "position": 2,
+        "name": "建发越秀·观玺",
+        "sales": 791,
+        "code": "1010204861"
+      },
+      {
+        "position": 3,
+        "name": "国贤府PARK",
+        "sales": 742,
+        "code": "1010203855"
+      },
+      {
+        "position": 4,
+        "name": "北京城建·龙樾璟序",
+        "sales": 736,
+        "code": "1010204685"
+      },
+      {
+        "position": 5,
+        "name": "中海·九树满和",
+        "sales": 577,
+        "code": "1010204017"
+      },
+      {
+        "position": 6,
+        "name": "北投和璟",
+        "sales": 539,
+        "code": "1010204439"
+      },
+      {
+        "position": 7,
+        "name": "中建·运河玖院",
+        "sales": 534,
+        "code": "1010203563"
+      }
+    ]
+  },
+  "东城": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 2,
+    "rows": [
+      {
+        "position": 1,
+        "name": "北京城建·天坛府",
+        "sales": 56,
+        "code": "1010127483"
+      },
+      {
+        "position": 2,
+        "name": "永定樾",
+        "sales": 13,
+        "code": "1010195747"
+      }
+    ]
+  },
+  "西城": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 2,
+    "rows": [
+      {
+        "position": 1,
+        "name": "中海·京華玖序",
+        "sales": 135,
+        "code": "1010196009"
+      },
+      {
+        "position": 2,
+        "name": "国安府·观玺",
+        "sales": 17,
+        "code": "1010194629"
+      }
+    ]
+  },
+  "朝阳": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 45,
+    "rows": [
+      {
+        "position": 1,
+        "name": "紫京宸园",
+        "sales": 382,
+        "code": "1010203671"
+      },
+      {
+        "position": 2,
+        "name": "金茂·满曜",
+        "sales": 326,
+        "code": "1010203341"
+      },
+      {
+        "position": 3,
+        "name": "保利·朝观天珺",
+        "sales": 216,
+        "code": "1010202405"
+      },
+      {
+        "position": 4,
+        "name": "璞樾",
+        "sales": 177,
+        "code": "1010203417"
+      },
+      {
+        "position": 5,
+        "name": "森屿文华",
+        "sales": 134,
+        "code": "1010204511"
+      },
+      {
+        "position": 6,
+        "name": "朝阳壹号",
+        "sales": 120,
+        "code": "1010130533"
+      },
+      {
+        "position": 7,
+        "name": "中海·朝阳ONE",
+        "sales": 117,
+        "code": "1010202537"
+      }
+    ]
+  },
+  "海淀": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 18,
+    "rows": [
+      {
+        "position": 1,
+        "name": "瑜海澐颂",
+        "sales": 354,
+        "code": "1010204083"
+      },
+      {
+        "position": 2,
+        "name": "北京隅·海岄",
+        "sales": 313,
+        "code": "1010203589"
+      },
+      {
+        "position": 3,
+        "name": "中建壹品·海宸元境",
+        "sales": 261,
+        "code": "1010203591"
+      },
+      {
+        "position": 4,
+        "name": "保利建工·嘉华天珺",
+        "sales": 248,
+        "code": "1010196105"
+      },
+      {
+        "position": 5,
+        "name": "建发·海晏",
+        "sales": 135,
+        "code": "1010202339"
+      },
+      {
+        "position": 6,
+        "name": "保利熙瑞",
+        "sales": 125,
+        "code": "1010203499"
+      },
+      {
+        "position": 7,
+        "name": "中海·安澜北京",
+        "sales": 98,
+        "code": "1010202809"
+      }
+    ]
+  },
+  "丰台": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 42,
+    "rows": [
+      {
+        "position": 1,
+        "name": "北京建工·嘉棠雅序",
+        "sales": 518,
+        "code": "1010204089"
+      },
+      {
+        "position": 2,
+        "name": "中建·方程国贤府",
+        "sales": 505,
+        "code": "1010204069"
+      },
+      {
+        "position": 3,
+        "name": "嘉棠璟樾",
+        "sales": 303,
+        "code": "1010203739"
+      },
+      {
+        "position": 4,
+        "name": "建发金茂·观宸",
+        "sales": 285,
+        "code": "1010196705"
+      },
+      {
+        "position": 5,
+        "name": "招商臻园",
+        "sales": 254,
+        "code": "1010194093"
+      },
+      {
+        "position": 6,
+        "name": "北京澐玺",
+        "sales": 209,
+        "code": "1010204705"
+      },
+      {
+        "position": 7,
+        "name": "保利·京华曜",
+        "sales": 180,
+        "code": "1010204703"
+      }
+    ]
+  },
+  "石景山": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 21,
+    "rows": [
+      {
+        "position": 1,
+        "name": "北京城建·龙樾璟序",
+        "sales": 736,
+        "code": "1010204685"
+      },
+      {
+        "position": 2,
+        "name": "中海瑞文里",
+        "sales": 398,
+        "code": "1010203585"
+      },
+      {
+        "position": 3,
+        "name": "首钢·璟瑞长安",
+        "sales": 360,
+        "code": "1010204263"
+      },
+      {
+        "position": 4,
+        "name": "中海寰宇天下|天镜",
+        "sales": 288,
+        "code": "1010195679"
+      },
+      {
+        "position": 5,
+        "name": "首钢·璟悦长安",
+        "sales": 272,
+        "code": "1010203267"
+      },
+      {
+        "position": 6,
+        "name": "元玺",
+        "sales": 201,
+        "code": "1010195095"
+      },
+      {
+        "position": 7,
+        "name": "长安悦玺",
+        "sales": 149,
+        "code": "1010130567"
+      }
+    ]
+  },
+  "门头沟": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 9,
+    "rows": [
+      {
+        "position": 1,
+        "name": "长安华曦府·金安",
+        "sales": 388,
+        "code": "1010203815"
+      },
+      {
+        "position": 2,
+        "name": "西山相府",
+        "sales": 54,
+        "code": "1010130433"
+      },
+      {
+        "position": 3,
+        "name": "电建泷悦·玖宸",
+        "sales": 43,
+        "code": "1010130233"
+      },
+      {
+        "position": 4,
+        "name": "华萃西山",
+        "sales": 34,
+        "code": "1010124499"
+      },
+      {
+        "position": 5,
+        "name": "檀谷若丘",
+        "sales": 34,
+        "code": "1010188687"
+      },
+      {
+        "position": 6,
+        "name": "雅居乐富春山居",
+        "sales": 16,
+        "code": "1010130599"
+      },
+      {
+        "position": 7,
+        "name": "长安华曦府",
+        "sales": 14,
+        "code": "1010196153"
+      }
+    ]
+  },
+  "房山": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 17,
+    "rows": [
+      {
+        "position": 1,
+        "name": "璟贤瑞庭",
+        "sales": 311,
+        "code": "1010196155"
+      },
+      {
+        "position": 2,
+        "name": "新御峰",
+        "sales": 239,
+        "code": "1010130223"
+      },
+      {
+        "position": 3,
+        "name": "北京城建·和知筑|铂瑞",
+        "sales": 193,
+        "code": "1010204021"
+      },
+      {
+        "position": 4,
+        "name": "巨燕·燕京府",
+        "sales": 192,
+        "code": "1010195097"
+      },
+      {
+        "position": 5,
+        "name": "北京城建·文华知筑",
+        "sales": 183,
+        "code": "1010195697"
+      },
+      {
+        "position": 6,
+        "name": "北京建工·揽星樾",
+        "sales": 157,
+        "code": "1010194113"
+      },
+      {
+        "position": 7,
+        "name": "中骏·学仕台",
+        "sales": 123,
+        "code": "1010204071"
+      }
+    ]
+  },
+  "通州": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 32,
+    "rows": [
+      {
+        "position": 1,
+        "name": "中海·九树满和",
+        "sales": 577,
+        "code": "1010204017"
+      },
+      {
+        "position": 2,
+        "name": "北投和璟",
+        "sales": 539,
+        "code": "1010204439"
+      },
+      {
+        "position": 3,
+        "name": "中建·运河玖院",
+        "sales": 534,
+        "code": "1010203563"
+      },
+      {
+        "position": 4,
+        "name": "招商蛇口·朝棠揽阅",
+        "sales": 410,
+        "code": "1010203311"
+      },
+      {
+        "position": 5,
+        "name": "首开股份·熙悦京晏",
+        "sales": 357,
+        "code": "1010204769"
+      },
+      {
+        "position": 6,
+        "name": "招商·湖映天青",
+        "sales": 340,
+        "code": "1010204789"
+      },
+      {
+        "position": 7,
+        "name": "北京城建·国誉颂",
+        "sales": 246,
+        "code": "1010196263"
+      }
+    ]
+  },
+  "顺义": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 25,
+    "rows": [
+      {
+        "position": 1,
+        "name": "星悦时光",
+        "sales": 376,
+        "code": "1010196103"
+      },
+      {
+        "position": 2,
+        "name": "金茂北京国际社区",
+        "sales": 374,
+        "code": "1010128075"
+      },
+      {
+        "position": 3,
+        "name": "龙湖·宸翰",
+        "sales": 310,
+        "code": "1010202481"
+      },
+      {
+        "position": 4,
+        "name": "北京润园",
+        "sales": 276,
+        "code": "1010202483"
+      },
+      {
+        "position": 5,
+        "name": "青雲国樾",
+        "sales": 216,
+        "code": "1010204415"
+      },
+      {
+        "position": 6,
+        "name": "龙湖·宸裕",
+        "sales": 178,
+        "code": "1010204781"
+      },
+      {
+        "position": 7,
+        "name": "璞瑅润府",
+        "sales": 142,
+        "code": "1010195149"
+      }
+    ]
+  },
+  "昌平": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 33,
+    "rows": [
+      {
+        "position": 1,
+        "name": "北京城建·龙樾海序",
+        "sales": 881,
+        "code": "1010203853"
+      },
+      {
+        "position": 2,
+        "name": "建发越秀·观玺",
+        "sales": 791,
+        "code": "1010204861"
+      },
+      {
+        "position": 3,
+        "name": "国贤府PARK",
+        "sales": 742,
+        "code": "1010203855"
+      },
+      {
+        "position": 4,
+        "name": "未来城·星寰时代",
+        "sales": 506,
+        "code": "1010203981"
+      },
+      {
+        "position": 5,
+        "name": "北清润府",
+        "sales": 483,
+        "code": "1010204629"
+      },
+      {
+        "position": 6,
+        "name": "北京城建·国誉燕园博雅",
+        "sales": 320,
+        "code": "1010188361"
+      },
+      {
+        "position": 7,
+        "name": "北京国贤府",
+        "sales": 315,
+        "code": "1010194729"
+      }
+    ]
+  },
+  "大兴": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 29,
+    "rows": [
+      {
+        "position": 1,
+        "name": "北京润府",
+        "sales": 492,
+        "code": "1010195741"
+      },
+      {
+        "position": 2,
+        "name": "招商序",
+        "sales": 421,
+        "code": "1010202369"
+      },
+      {
+        "position": 3,
+        "name": "壹品兴创·元启",
+        "sales": 402,
+        "code": "1010195787"
+      },
+      {
+        "position": 4,
+        "name": "亦庄国贤府",
+        "sales": 396,
+        "code": "1010204655"
+      },
+      {
+        "position": 5,
+        "name": "壹品联投·未来元著",
+        "sales": 324,
+        "code": "1010203883"
+      },
+      {
+        "position": 6,
+        "name": "首创禧悦兴城",
+        "sales": 286,
+        "code": "1010203707"
+      },
+      {
+        "position": 7,
+        "name": "北京德贤华府",
+        "sales": 228,
+        "code": "1010130551"
+      }
+    ]
+  },
+  "怀柔": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 9,
+    "rows": [
+      {
+        "position": 1,
+        "name": "怀柔国贤府",
+        "sales": 110,
+        "code": "1010204691"
+      },
+      {
+        "position": 2,
+        "name": "雁栖小镇",
+        "sales": 50,
+        "code": "1010195371"
+      },
+      {
+        "position": 3,
+        "name": "越秀天恒·怀山府",
+        "sales": 44,
+        "code": "1010130549"
+      },
+      {
+        "position": 4,
+        "name": "北京建工·璟玥林汐",
+        "sales": 33,
+        "code": "1010130611"
+      },
+      {
+        "position": 5,
+        "name": "山水首府",
+        "sales": 22,
+        "code": "1010186085"
+      },
+      {
+        "position": 6,
+        "name": "北京建工·嘉棠澐玺",
+        "sales": 21,
+        "code": "1010203441"
+      },
+      {
+        "position": 7,
+        "name": "北京城建·府前龙樾",
+        "sales": 14,
+        "code": "1010127995"
+      }
+    ]
+  },
+  "平谷": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 6,
+    "rows": [
+      {
+        "position": 1,
+        "name": "北京城建·京能·樾园",
+        "sales": 108,
+        "code": "1010188355"
+      },
+      {
+        "position": 2,
+        "name": "紫贵丽景花园",
+        "sales": 64,
+        "code": "1010194111"
+      },
+      {
+        "position": 3,
+        "name": "首创住总·禧瑞金海",
+        "sales": 15,
+        "code": "1010126835"
+      },
+      {
+        "position": 4,
+        "name": "和棠瑞著",
+        "sales": 8,
+        "code": "1010124229"
+      },
+      {
+        "position": 5,
+        "name": "北京岭秀",
+        "sales": 3,
+        "code": "1010124187"
+      },
+      {
+        "position": 6,
+        "name": "天润香墅湾1号",
+        "sales": 1,
+        "code": "1010710907"
+      }
+    ]
+  },
+  "密云": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 9,
+    "rows": [
+      {
+        "position": 1,
+        "name": "住总国祥誉",
+        "sales": 144,
+        "code": "1010195217"
+      },
+      {
+        "position": 2,
+        "name": "国祥雲著",
+        "sales": 57,
+        "code": "1010130577"
+      },
+      {
+        "position": 3,
+        "name": "万科弗农小镇",
+        "sales": 39,
+        "code": "1010123453"
+      },
+      {
+        "position": 4,
+        "name": "国樾天颂",
+        "sales": 34,
+        "code": "1010196127"
+      },
+      {
+        "position": 5,
+        "name": "京能云璟壹号",
+        "sales": 24,
+        "code": "1010185775"
+      },
+      {
+        "position": 6,
+        "name": "国祥府",
+        "sales": 17,
+        "code": "1010128553"
+      },
+      {
+        "position": 7,
+        "name": "锦云府",
+        "sales": 12,
+        "code": "1010188639"
+      }
+    ]
+  },
+  "延庆": {
+    "city": "北京",
+    "period": "2026年",
+    "count": 4,
+    "rows": [
+      {
+        "position": 1,
+        "name": "住总山澜樾府",
+        "sales": 66,
+        "code": "1010194849"
+      },
+      {
+        "position": 2,
+        "name": "中建·臻源府",
+        "sales": 50,
+        "code": "1010203641"
+      },
+      {
+        "position": 3,
+        "name": "住总山澜赋",
+        "sales": 31,
+        "code": "1010196293"
+      },
+      {
+        "position": 4,
+        "name": "世园村",
+        "sales": 30,
+        "code": "1010124503"
+      }
+    ]
+  }
+}

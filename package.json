@@ -1,0 +1,22 @@
+{
+  "name": "sunlight-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "北京日照图鉴，按楼栋、楼层和户位模拟四季日照，支持园林漫游与窗外视野预览。",
+  "author": "泪光雨",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "build": "node build.cjs",
+    "build:web": "node build.cjs web",
+    "build:offline": "node build.cjs offline",
+    "build:wechat": "node build.cjs wechat",
+    "start": "node 八盘地图/serve-web.cjs",
+    "test": "node 八盘地图/tests/quick-sun.cjs && node 微信小程序完整版/scripts/check-mini.cjs",
+    "test:web": "cd 八盘地图 && node tests/hot-release.cjs --web"
+  },
+  "devDependencies": {
+    "jszip": "3.10.1",
+    "playwright": "1.62.1",
+    "sharp": "0.35.6"
+  }
+}

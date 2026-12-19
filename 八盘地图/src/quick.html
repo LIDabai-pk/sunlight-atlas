@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>北京选点测日照</title><style>/* QUICK_STYLE */</style></head>
+<body>
+<header>
+  <button id="atlasMap" class="line"><svg viewBox="0 0 24 24"><path d="M19 12H4m7-7-7 7 7 7"/></svg>返回地图</button>
+  <h1>选点测日照</h1><span class="badge">仅限北京</span>
+  <button id="help">估算说明</button>
+</header>
+<main>
+  <section id="stage" aria-label="选点地图和白模">
+    <div id="mapPane" class="fill">
+      <canvas id="plot" aria-label="北京建筑地图，可拖动、缩放和点选楼栋"></canvas>
+      <div id="finder">
+        <form id="locate" class="float" autocomplete="off">
+          <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="query" aria-label="搜索小区、地名或坐标" placeholder="搜小区、地名或输入经度,纬度" maxlength="60">
+          <button>查找</button>
+        </form>
+        <div id="hits" class="float" hidden></div>
+      </div>
+      <div id="mapButtons"><button id="fitCity">全市</button><button id="near">选点</button><div class="float">
+        <button id="zoomIn" aria-label="放大地图">＋</button><button id="zoomOut" aria-label="缩小地图">−</button>
+      </div></div>
+      <div id="credit"><span id="scale"></span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL</a></div>
+      <div id="hint" aria-live="polite"></div>
+      <div id="loading" class="fill"><span>正在读取北京建筑和小区…</span><button id="reload" class="line" hidden>重新加载</button></div>
+    </div>
+    <div id="modelPane" class="fill" hidden>
+      <div id="scene" class="fill"></div>
+      <div id="views" class="float"><button id="angle" aria-pressed="true">斜视</button><button id="plan" aria-pressed="false">俯视</button></div>
+      <div id="legend"><span>所选楼栋</span><span>窗心</span><span id="blockKey">遮挡楼</span></div>
+      <div id="clock" class="float">
+        <div class="row"><strong id="now"></strong><span id="state"></span><span id="altitude"></span></div>
+        <div id="track"><div id="daylight"></div><input id="minute" type="range" min="240" max="1200" step="1" value="720" aria-label="北京时间"></div>
+        <div class="times"><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span></div>
+      </div>
+    </div>
+  </section>
+  <aside id="panel">
+    <div id="intro">
+      <div class="eyebrow">北京 · 晴天直射估算</div>
+      <h2>想看哪一户的阳光？</h2>
+      <p class="copy">在地图上点一下小区，再放大点选楼顶。也可以直接搜索小区名称。</p>
+      <div id="examples" hidden><h3>试试这些小区</h3><div id="samples"></div></div>
+      <p class="note">地图未收录的楼栋也可以选点。填写楼高、窗向和周边楼栋，就能估算晴天直射时间。</p>
+    </div>
+    <form id="address" hidden autocomplete="off">
+      <div class="scroll">
+        <div class="row"><h2>确认楼栋与窗位</h2><button type="button" id="recenter" class="link">定位选点</button></div>
+        <div id="coords"></div>
+        <label>小区名称<input id="estate" type="text" maxlength="50" placeholder="未识别，可手动填写"></label>
+        <p id="source" class="small"></p>
+        <button type="button" id="fullSite" class="link" hidden></button>
+        <div class="fields three">
+          <label>楼号<input id="building" type="text" maxlength="16" placeholder="如 3"></label>
+          <label>单元<input id="unit" type="number" min="1" max="60" value="1" required></label>
+          <label>房号<input id="room" type="text" maxlength="12" inputmode="numeric" placeholder="如 1202"></label>
+        </div>
+        <p id="numberInfo" class="small"></p>
+        <button type="button" id="match" class="link" hidden></button>
+        <div class="fields three">
+          <label>所在楼层<input id="floor" type="number" min="1" max="160" value="3" required></label>
+          <label>总层数<input id="levels" type="number" min="1" max="160" value="6" required></label>
+          <label>层高（米）<input id="pitch" type="number" min="1.5" max="12" step="any" value="3" required></label>
+        </div>
+        <p id="heightInfo" class="small"></p>
+        <div class="fields">
+          <label>窗户朝向<select id="side"><option value="S">南</option><option value="E">东</option><option value="W">西</option><option value="N">北</option></select></label>
+          <label>窗心横向位置 <output id="percent"></output><input id="offset" type="range" min="0" max="100" step="0.1" value="50"></label>
+        </div>
+        <p id="windowInfo" class="small"></p>
+        <details id="geometry">
+          <summary>调整楼体尺寸与分户</summary>
+          <div class="fields three">
+            <label>面宽（米）<input id="width" type="number" min="1" max="1500" step="any" required></label>
+            <label>进深（米）<input id="depth" type="number" min="1" max="1500" step="any" required></label>
+            <label>楼体转角 °<input id="rotation" type="number" min="-180" max="180" step="any" required></label>
+          </div>
+          <div class="fields">
+            <label>每栋单元数<input id="units" type="number" min="1" max="60" value="2" required></label>
+            <label>每单元每层户数<input id="rooms" type="number" min="1" max="99" value="2" required></label>
+          </div>
+          <p class="small">转角从正东顺时针计。默认沿楼体宽度从西到东均分单元和户位，楼体转动时一起旋转。窗心可手动拖动。</p>
+        </details>
+        <p id="context" class="note"></p>
+      </div>
+      <div class="footer"><button id="simulate" class="primary">查看日照白模 <span>→</span></button></div>
+    </form>
+    <div id="result" hidden>
+      <div class="scroll">
+        <div class="row"><h2 id="resultName"></h2><button class="link" id="change">修改选点</button></div>
+        <p class="small" id="resultRoom"></p>
+        <div class="sunTotal">
+          <div class="row"><span>全天直射估算</span><small id="tag"></small></div>
+          <strong id="duration"></strong>
+          <div id="intervals"></div>
+        </div>
+        <div class="row"><h3>模拟日期</h3><div class="presets"><button id="winter">冬至</button><button id="summer">夏至</button></div></div>
+        <input id="date" type="date" min="1900-01-01" max="2100-12-31" aria-label="模拟日期" value="2026-12-22" required>
+        <div class="fields">
+          <label>所在楼层<select id="showFloor"></select></label>
+          <label>窗户朝向<select id="showSide"></select></label>
+        </div>
+        <div class="divider"></div>
+        <div class="row"><h3 id="nearTitle">周边楼栋</h3><button id="addBox" class="link">＋ 添加邻楼</button></div>
+        <p class="small" id="nearInfo"></p>
+        <button id="editBox" class="line">查看与校正邻楼</button>
+        <p id="precision" class="note"></p>
+      </div>
+    </div>
+  </aside>
+</main>
+<dialog id="neighbor">
+  <form id="boxForm" autocomplete="off">
+    <div class="row"><h2>校正周边白模</h2><button class="close" type="button" aria-label="关闭">×</button></div>
+    <label>选择邻楼<select id="boxList"></select></label>
+    <p class="small" id="boxInfo"></p>
+    <div class="fields">
+      <label>东西偏移（米）<input id="boxX" type="number" min="-600" max="600" step="any" required></label>
+      <label>南北偏移（米）<input id="boxY" type="number" min="-600" max="600" step="any" required></label>
+    </div>
+    <p class="small">以所选楼栋中心为原点，东、南为正，西、北为负。请输入两栋楼中心之间的偏移。</p>
+    <div class="fields">
+      <label>面宽（米）<input id="boxW" type="number" min="1" max="1500" step="any" required></label>
+      <label>进深（米）<input id="boxD" type="number" min="1" max="1500" step="any" required></label>
+      <label>总高（米）<input id="boxH" type="number" min="0.1" max="1000" step="any" required></label>
+      <label>转角（度）<input id="boxA" type="number" min="-180" max="180" step="any" required></label>
+    </div>
+    <p role="alert" id="boxError"></p>
+    <div class="row"><button type="button" class="link" id="removeBox">移除此楼</button><button class="primary">保存并重算</button></div>
+  </form>
+</dialog>
+<dialog id="guide">
+  <div class="row"><h2>怎样理解结果</h2><button class="close" aria-label="关闭">×</button></div>
+  <p>在北京市域内，先查找小区或点击地图，再放大点选对应楼栋。坐标输入采用 WGS84，经度在前。小区面命中和附近名称建议会分别提示，均可修改。</p>
+  <p>楼号仅在有对应记录时辅助定位。房号按末两位为户序、前面为楼层解析，例如 1202 取 12 层 02 户。分户为等宽假设，默认窗心位于该层半高，请按实际情况校正。</p>
+  <p>模拟采用北京时间、晴天和水平地面。每分钟检查太阳能否从正面照到窗心，计算遮挡开始和结束时刻。橙色时间段表示有直射。冬至、夏至快捷日期取 2026 年，日期也可以自选。</p>
+  <p>建筑简化为长方体。周围取中心距 200 米内最近的 120 栋，剔除和目标明显重叠的矩形。仅有层数时每层按 3 米，层数和高度都缺失时暂按 18 米。可添加或校正遮挡楼。</p>
+  <p>缺楼、楼高推算和轮廓简化可能造成较大偏差。未计入地形、树木、阳台和挑檐等，结果仅供比较，不能代表室内照度或正式日照鉴定。</p>
+  <p>地图来自 © OpenStreetMap contributors，按 ODbL 1.0 提供。门牌和计算留在当前页面，离开后不会保留。</p>
+</dialog>
+<script>/* QUICK_THREE */</script>
+<script>
+'use strict';
+/* QUICK_APP */
+</script></body></html>

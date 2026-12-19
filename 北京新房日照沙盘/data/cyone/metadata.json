@@ -1,0 +1,43 @@
+{
+  "buildings": 17,
+  "short": "朝阳ONE",
+  "lon": 116.48943,
+  "lat": 39.84193,
+  "area": "朝阳 · 十八里店",
+  "preferred": "7",
+  "paint": [
+    "#DFDCD4",
+    "#A36544",
+    "#3E4249",
+    "#F3F1E7",
+    "#BDBBB6"
+  ],
+  "kind": "项目效果图与工地照片",
+  "note": "灰白石材色基底，赤铜色竖框，深灰玻璃带。施工照片只用于核对体量，窗墙分格与基座颜色依效果图估计。",
+  "links": [
+    [
+      "住宅立面",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2025_05/29/55202223-d19c-4b3d-b663-a0de7febb7f7/1400x1050.jpg?t=1"
+    ],
+    [
+      "住宅近景",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2025_05/29/9b29e5b5-e326-4a78-91f0-c39dac4d7a64/1400x1050.jpg?t=1"
+    ],
+    [
+      "细部对照",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2025_05/29/0e0993bf-3186-4a69-acd0-f78374ce66ec/1400x1050.jpg?t=1"
+    ],
+    [
+      "施工图像",
+      "https://loupanwl.soufunimg.com/viewimage/jpg/all/oaapp-ios/2026-04-22/a1494d6b-cfca-4b89-97b1-690d8db627a3/0/1400x1050.jpg?t=1"
+    ],
+    [
+      "施工图像二",
+      "https://loupanwl.soufunimg.com/viewimage/jpg/all/oaapp-ios/2026-04-22/746d6e6a-159e-433c-9ed1-0f66ca6c70cd/0/1400x1050.jpg?t=1"
+    ],
+    [
+      "房天下 · 项目相册",
+      "https://newhouse.fang.com/loupan/1010202537/photo.htm"
+    ]
+  ]
+}

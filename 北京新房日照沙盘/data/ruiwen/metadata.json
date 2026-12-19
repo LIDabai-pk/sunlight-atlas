@@ -1,0 +1,34 @@
+{
+ "short": "瑞文里",
+ "lon": 116.191729,
+ "lat": 39.931368,
+ "area": "石景山 · 西黄村",
+ "preferred": "650-7",
+ "paint": [
+  "#d4cfc3",
+  "#998469",
+  "#414947",
+  "#eee9dc",
+  "#dcd8cf"
+ ],
+ "kind": "公示总平、住宅鸟瞰与书院展示图",
+ "note": "住宅按全区鸟瞰的浅石色框架、深色窗带和金属收边建模。书院实景只用于庭院材质，住宅窗型与分格为概括。",
+ "links": [
+  [
+   "全区住宅鸟瞰",
+   "https://imgwcs2.soufunimg.com/viewimage/house/2025_09/12/28756138-09dc-4187-a1c3-84cfbbace2c5/1400x1050.jpg?t=1"
+  ],
+  [
+   "书院展示",
+   "https://loupanw.soufunimg.com/viewimage/housepic/20260509/ff3df1ec-c54b-415a-8aae-985987cfdb08/1400x1050.jpg?t=1"
+  ],
+  [
+   "书院夜景",
+   "https://loupanw.soufunimg.com/viewimage/housepic/20260509/b9eedc42-2a6b-48a6-b2d8-83f009998f1a/1400x1050.jpg?t=1"
+  ],
+  [
+   "房天下 · 楼盘相册",
+   "https://newhouse.fang.com/loupan/1010203585/photo.htm"
+  ]
+ ]
+}

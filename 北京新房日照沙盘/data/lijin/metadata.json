@@ -1,0 +1,35 @@
+{
+  "short": "丽金府",
+  "buildings": 13,
+  "lon": 116.3297285,
+  "lat": 39.8555541,
+  "area": "丰台 · 万泉寺",
+  "preferred": "8",
+  "paint": [
+    "#D6CABE",
+    "#AD9074",
+    "#343135",
+    "#F2E7D8",
+    "#E1D8CF"
+  ],
+  "kind": "规划效果图、在建实拍与门庭照片",
+  "note": "参考浅暖石色外框、香槟色竖向细框、腰线和深灰玻璃。入口曲墙取自示范区实拍，高层收边依据设计图。",
+  "links": [
+    [
+      "住宅正面设计",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2025_03/25/f042b401-8314-472f-be09-41493febe2fb/1400x1050.jpg?t=1"
+    ],
+    [
+      "高层转角设计",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2025_03/25/1753ea13-7caf-4408-851d-dd3542d4c12f/1400x1050.jpg?t=1"
+    ],
+    [
+      "在建实拍",
+      "https://loupanwl.soufunimg.com/viewimage/jpg/all/oaapp-ios/2026-04-23/911711c5-0cd8-4a12-8232-37665b4ab74f/0/1400x1050.jpg?t=1"
+    ],
+    [
+      "房天下 · 项目相册",
+      "https://newhouse.fang.com/loupan/1010202271/photo.htm"
+    ]
+  ]
+}

@@ -1,0 +1,7 @@
+<web-view wx:if="{{src}}" src="{{src}}" bind:error="onWebError"></web-view>
+<view wx:elif="{{message}}" class="state">
+  <view class="name">北京新房日照沙盘</view>
+  <view class="title">{{title}}</view>
+  <view class="message">{{message}}</view>
+  <button class="retry" hover-class="pressed" bindtap="openSite">重试</button>
+</view>

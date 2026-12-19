@@ -1,0 +1,18 @@
+{
+  "name": "beijing-sun-wechat",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {"node": ">=22.12.0"},
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/check-mini.cjs && node scripts/check-release.cjs",
+    "test:mobile": "node scripts/check-web.cjs && node scripts/check-sites.cjs",
+    "package": "node scripts/package.cjs"
+  },
+  "devDependencies": {
+    "jszip": "3.10.1",
+    "playwright": "1.62.1",
+    "sharp": "0.35.6"
+  }
+}

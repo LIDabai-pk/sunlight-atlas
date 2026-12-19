@@ -1,0 +1,8 @@
+# 资源指纹和冬至计算缓存依赖源文件的字节，跨平台检出时保留原换行。
+* -text
+*.jpg binary
+*.png binary
+*.webp binary
+*.glb binary
+*.geojson -diff
+*.min.js -diff

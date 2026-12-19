@@ -1,0 +1,40 @@
+{
+  "short": "御璟星城",
+  "lon": 116.34952,
+  "lat": 39.78996,
+  "area": "大兴 · 西红门",
+  "preferred": "10",
+  "paint": [
+    "#E0DFDA",
+    "#A48A69",
+    "#374352",
+    "#F5F2EB",
+    "#E8E9E6"
+  ],
+  "kind": "北京住宅院设计说明、楼栋效果图与实体沙盘",
+  "note": "按设计说明和效果图表现白色通高竖框、灰蓝玻璃、深色层间带及薄顶檐。实体沙盘用于核查分格，不代表竣工幕墙和实际色差。",
+  "links": [
+    [
+      "住宅院设计说明",
+      "https://www.archina.com/index.php?a=show&g=works&id=16899&m=index"
+    ],
+    [
+      "高层立面",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2022_05/26/8546c7fb-3996-4ea8-a91b-dddd129b8637/1400x1050.jpg?t=1"
+    ],
+    [
+      "立面分格",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2022_05/26/92718d51-99c0-4ce7-83d4-7476a65f0e6c/1400x1050.jpg?t=1"
+    ],
+    [
+      "低层展示",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2022_05/26/f2218db7-5c17-4b63-b642-517f766584d8/1400x1050.jpg?t=1"
+    ],
+    [
+      "房天下 · 项目相册",
+      "https://newhouse.fang.com/loupan/1010186041/photo.htm"
+    ]
+  ],
+  "buildings": 16,
+  "reference": "reference-aerial.jpg"
+}

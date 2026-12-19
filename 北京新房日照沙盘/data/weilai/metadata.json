@@ -1,0 +1,36 @@
+{
+  "short": "未来之境",
+  "lon": 116.302856,
+  "lat": 40.101356,
+  "area": "昌平 · 朱辛庄",
+  "preferred": "5",
+  "paint": [
+    "#E8E1D0",
+    "#B09B73",
+    "#444C58",
+    "#F9F0DB",
+    "#EBE3D6"
+  ],
+  "kind": "楼栋效果图、实体沙盘和展示区照片",
+  "note": "以浅米色竖框串联蓝灰玻璃窗带，檐口细分两道浅色压顶。楼体按展示方案简化，园林照片为示范区。",
+  "links": [
+    [
+      "住宅立面",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2025_07/07/76d1a9bc-f9cd-41da-b9c9-088c3877c2e8/1400x1050.jpg?t=1"
+    ],
+    [
+      "高层展示",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2025_07/07/4e0cdb6f-4897-4a61-8308-8d2cda8527b4/1400x1050.jpg?t=1"
+    ],
+    [
+      "实体沙盘",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2025_07/12/71d9e679-d67a-423d-906b-ecfd09a372a3/1400x1050.jpg?t=1"
+    ],
+    [
+      "房天下 · 项目相册",
+      "https://newhouse.fang.com/loupan/1010202437/photo.htm"
+    ]
+  ],
+  "buildings": 6,
+  "reference": "reference-aerial.jpg"
+}

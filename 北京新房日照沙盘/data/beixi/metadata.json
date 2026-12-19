@@ -1,0 +1,40 @@
+{
+  "buildings": 15,
+  "short": "北熙区",
+  "lon": 116.53386,
+  "lat": 39.97348,
+  "area": "朝阳 · 东坝",
+  "preferred": "一期5",
+  "paint": [
+    "#DFE1E1",
+    "#858D95",
+    "#3C444C",
+    "#F5F5F1",
+    "#C2C8CA"
+  ],
+  "kind": "上盖公示立面与实景相册",
+  "note": "按公布图南北立面和已建部分照片，采用冷白竖向分缝、深灰窗框及水平腰线。二期和不同朝向以同系列构件近似。",
+  "links": [
+    [
+      "上盖官方方案立面图",
+      "https://imgwcs3.soufunimg.com/viewimage/house/2025_08/20/89b9b704-d224-4b97-9a6f-6ebfe8e6af8b/1400x1050.png?t=1"
+    ],
+    [
+      "住宅正面效果图",
+      "https://imgwcs2.soufunimg.com/viewimage/house/2025_01/02/27e983cf-20a1-4c42-abff-faab527f8045/1400x1050.jpg?t=1"
+    ],
+    [
+      "实景参照一",
+      "https://loupanwl.soufunimg.com/viewimage/jpg/all/oaapp-ios/2025-09-29/ba7d9678-9dd5-49e3-9d82-619ebc15aead/0/1400x1050.jpg?t=1"
+    ],
+    [
+      "实景参照二",
+      "https://loupanwl.soufunimg.com/viewimage/jpg/all/oaapp-ios/2025-09-29/dc0d2c5c-3d04-4d4f-a282-3ebe87d09e75/0/1400x1050.jpg?t=1"
+    ],
+    [
+      "房天下 · 项目相册",
+      "https://newhouse.fang.com/loupan/1010185949/photo.htm"
+    ]
+  ],
+  "reference": "reference-aerial.jpg"
+}

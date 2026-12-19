@@ -1,0 +1,34 @@
+{
+  "short": "北清润府",
+  "lon": 116.353592,
+  "lat": 40.096637,
+  "area": "昌平 · 平西府",
+  "preferred": "12",
+  "paint": [
+    "#d9cfc0",
+    "#b28f66",
+    "#373d44",
+    "#f2e7d8",
+    "#c6b9a6"
+  ],
+  "kind": "项目图集与立面参考",
+  "note": "参考屋顶近景与单元入口图，暖白竖框、深灰玻璃和暖金格栅形成层次。窗栏、挑檐与架空柱网简化。",
+  "links": [
+    [
+      "冠部与阳台",
+      "https://loupanw.soufunimg.com/viewimage/housepic/20260708/41e43a55-78c8-4fd0-bacc-08e5c2b013e9/1400x1050.jpg?t=1"
+    ],
+    [
+      "单元入口",
+      "https://loupanw.soufunimg.com/viewimage/housepic/20260708/be703512-3d6d-4cf5-9462-ef7fa484bebb/1400x1050.jpg?t=1"
+    ],
+    [
+      "住宅近景",
+      "https://loupanw.soufunimg.com/viewimage/housepic/20260708/3ab192b1-04a8-4662-8d60-7934e55c095d/1400x1050.jpg?t=1"
+    ],
+    [
+      "项目相册",
+      "https://newhouse.fang.com/loupan/1010204629/photo.htm"
+    ]
+  ]
+}
