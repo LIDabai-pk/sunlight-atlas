@@ -2,7 +2,7 @@
   "name": "sunlight-atlas",
   "version": "1.0.0",
   "private": true,
-  "description": "北京日照图鉴，按楼栋、楼层和户位模拟四季日照，支持园林漫游与窗外视野预览。",
+  "description": "北京日照图鉴，按楼栋、楼层和户位模拟四季日照，支持园林漫游与窗外视野预览。也可以自定义小区楼栋，简单模拟光照与遮挡。",
   "author": "泪光雨",
   "engines": { "node": ">=22.12.0" },
   "scripts": {
