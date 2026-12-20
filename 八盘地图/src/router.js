@@ -1,14 +1,42 @@
 const packed=JSON.parse(q('packed').textContent);q('packed').remove();
-async function decodePayload(key){
- const bytes=Uint8Array.from(atob(packed[key]),c=>c.charCodeAt(0));
- const data=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
- return new Response(data).text()
+/* OFFLINE_HELPERS */
+// 只读取本次使用的脚本节点。首屏地图不必等剩下的图片和楼盘读完。
+const payloadReady=document.readyState==='loading'?new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true})):Promise.resolve();
+function atlasMedia(key){
+ if(packed[key]!=='image'&&packed[key]!=='thumb')return key;
+ return q('payload-'+key).textContent;
 }
-let shared;
+async function atlasInflate(raw){
+ let bytes;
+ if(typeof Uint8Array.fromBase64==='function')bytes=Uint8Array.fromBase64(raw);
+ else{
+   const chars=atob(raw);
+   bytes=new Uint8Array(chars.length);
+   for(let i=0;i<chars.length;i++)bytes[i]=chars.charCodeAt(i);
+ }
+ if(typeof DecompressionStream==='function'&&Blob.prototype.stream){
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+   return new Uint8Array(await new Response(stream).arrayBuffer());
+ }
+ const out=atlasGunzip(bytes);
+ return out.byteOffset===0&&out.byteLength===out.buffer.byteLength?out:out.slice();
+}
+async function decodePayload(key){
+ if(key!=='map')await payloadReady;
+ const el=q('payload-'+key);
+ if(!el)throw Error('离线文件缺少资源 '+key);
+ const bytes=await atlasInflate(el.textContent);
+ if(packed[key]==='roads')return restoreRoads(bytes);
+ return new TextDecoder().decode(bytes);
+}
+let shared,dictionary;
 async function unpack(key){
- if(!packed.three||(!key.startsWith('site-')&&key!=='quick'))return decodePayload(key);
- shared??=decodePayload('three');
- const [html,library]=await Promise.all([decodePayload(key),shared]);
+ if(!key.startsWith('site-')&&key!=='quick')return decodePayload(key);
+ if(!shared)shared=decodePayload('three').catch(e=>{shared=null;throw e});
+ const scene=packed[key]==='scene';
+ if(scene&&!dictionary)dictionary=decodePayload('dictionary').then(JSON.parse).catch(e=>{dictionary=null;throw e});
+ const [code,library,lines]=await Promise.all([decodePayload(key),shared,scene?dictionary:null]);
+ const html=scene?restoreScene(JSON.parse(code),lines):code;
  return html.replace('/* THREE_RUNTIME */',()=>library);
 }
 const byId=id=>sites.find(s=>s.id===id);
@@ -59,7 +87,7 @@ async function openRefs(id){
  q('read').textContent='正在读取资料…';q('refs').showModal();
  if(!gardensData)try{gardensData=JSON.parse(await unpack('gardens'))}catch(e){console.warn('园林资料读取失败',e)}
  if(!q('refs').open)return;
- q('read').innerHTML='<p class="intro">园林按各盘规划与公开图像重建。销售图、效果图和展示区照片只能作为空间参考。植物、景观小品和外立面装饰不计入日照时长。外部资料需联网。</p>'+order.map(s=>'<section><h3>'+s.name+'<small>'+s.kind+'</small></h3><div class="refBody"><button class="example" data-open="'+s.id+'" aria-label="进入'+s.short+'的三维立面"><img width="640" height="453" src="data:image/webp;base64,'+packed["thumb-"+s.id]+'" alt="'+s.name+' 模型立面"><span>查看三维立面 ↗</span></button><div><p>'+s.note+'</p>'+s.links.map(([t,url])=>'<a href="'+url+'" target="_blank" rel="noreferrer">'+t+' ↗</a>').join('')+'</div></div>'+gardenRefs(s.id)+'</section>').join('');
+ q('read').innerHTML='<p class="intro">园林按各盘规划与公开图像重建。销售图、效果图和展示区照片只能作为空间参考。植物、景观小品和外立面装饰不计入日照时长。外部资料需联网。</p>'+order.map(s=>'<section><h3>'+s.name+'<small>'+s.kind+'</small></h3><div class="refBody"><button class="example" data-open="'+s.id+'" aria-label="进入'+s.short+'的三维立面"><img width="640" height="453" src="data:image/webp;base64,'+atlasMedia("thumb-"+s.id)+'" alt="'+s.name+' 模型立面"><span>查看三维立面 ↗</span></button><div><p>'+s.note+'</p>'+s.links.map(([t,url])=>'<a href="'+url+'" target="_blank" rel="noreferrer">'+t+' ↗</a>').join('')+'</div></div>'+gardenRefs(s.id)+'</section>').join('');
  q('refs').scrollTop=0
 }
 q('read').onclick=e=>{
@@ -88,7 +116,7 @@ function attachFrame(win,mode,id){
    const d=win.document;
    if(mode==='hot'){
      for(const img of d.querySelectorAll('[data-preview]')){
-       const src=packed['thumb-'+img.dataset.preview];
+       const src=atlasMedia('thumb-'+img.dataset.preview);
        if(src)img.dataset.facade=src.startsWith('assets/')?src:'data:image/webp;base64,'+src;
      }
      win.showViews?.('garden');
@@ -140,7 +168,7 @@ function attachFrame(win,mode,id){
 }
 function report(err){
  console.error(err);q('wait').hidden=false;
- q('wait').innerHTML='<b>页面载入失败</b><p>请用支持文件解压的新版 Chrome 或 Edge 打开本地网页。</p><button>回到地图</button>';
+ q('wait').innerHTML='<b>页面载入失败</b><p>请确认已保存完整的 HTML 文件，并用新版浏览器打开。</p><button>回到地图</button>';
  q('wait').style.pointerEvents='auto';q('wait').querySelector('button').onclick=()=>go('map')
 }
 async function route(){
@@ -164,6 +192,7 @@ async function route(){
  cleanMap();
  if(viewer){
    viewer.contentWindow?.releaseQuickView?.();
+   viewer.contentWindow?.releaseAtlasScene?.();
    const mem=viewer.contentWindow?.saveAtlasList?.();if(mem)listMemory.set(mem.id,mem);
    if(viewer.contentDocument.querySelector('#ranks'))lastSeason=viewer.contentDocument.querySelector('#winter')?.getAttribute('aria-pressed')==='true'?'winter':'summer';
    viewer.remove();viewer=null

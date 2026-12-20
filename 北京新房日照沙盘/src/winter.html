@@ -41,7 +41,7 @@ footer{margin:15px 4px;color:#60736d;font-size:13px}#empty{padding:45px 15px;tex
 </style></head><body><main>
 <header><a href="00-北京新房日照沙盘.html" id="back">← 返回五盘总览</a><button id="download">导出筛选结果 CSV</button></header>
 <h1>冬至逐户日照对照　<span>2026.12.22</span></h1>
-<p>按北京时间估算晴天南窗直射。户位从西向东排列，选「看沙盘」可定位到对应楼层和测点。</p>
+<p>按北京时间估算晴天窗位直射。户位沿楼栋立面排列，多数从西向东，东向楼段从南向北。选「看沙盘」可定位到楼层和测点。</p>
 <nav>
  <label>楼盘<select id="site"></select></label>
  <label>楼段<select id="building"></select></label>
@@ -99,7 +99,7 @@ q('site').onchange=()=>{location.replace('#'+q('site').value);q('floor').value='
 q('building').onchange=initFloor;
 for(const id of ['floor','hours','sort'])q(id).onchange=filter;
 q('download').onclick=()=>{
- const rows=[['楼盘','模拟日期','楼段','楼层','户位从西起','户位名称','窗心相对标高（米）','累计直射（秒）','直射时段（北京时间）','12点直射或遮挡物'],...items.map(r=>[site.name,'2026-12-22',r[0]+'号楼',r[1],r[2],r[3],r[7],r[4],bands(r),r[6]])];
+ const rows=[['楼盘','模拟日期','楼段','楼层','户位序号（沿立面）','户位名称','窗心相对标高（米）','累计直射（秒）','直射时段（北京时间）','12点直射或遮挡物'],...items.map(r=>[site.name,'2026-12-22',r[0]+'号楼',r[1],r[2],r[3],r[7],r[4],bands(r),r[6]])];
  const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download=site.stem+'-冬至直射-'+items.length+'户位.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 };

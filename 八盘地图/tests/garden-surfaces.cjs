@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path'),z=require('zlib'),assert=require('as
 const {engine,items:original,prev}=require('../src/expansion.cjs');
 const hot=process.argv.includes('--hot'),items=hot?require('../src/hot.cjs').hotItems:original;
 const html=fs.readFileSync(process.env.ATLAS_FILE||'00-北京十八盘日照地图.html','utf8');
-const pack=JSON.parse(html.match(/id="packed"[^>]*>([\s\S]*?)<\/script>/)[1]);
+const pack=require('../src/offline.cjs').readPack(html);
 const exe=[process.env.BROWSER_EXE,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>p&&fs.existsSync(p));
 (async()=>{
  const browser=await chromium.launch({executablePath:exe,headless:true});

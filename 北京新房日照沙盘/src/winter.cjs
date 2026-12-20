@@ -9,7 +9,7 @@ function winter(list,load){
   const boxes=A.prepare([...S.blocks,...S.neighbors,...S.relief.groups,...S.eaves.sets[C.default.eaves]]);
   const noon=A.position(date,12),rows=[];
   for(const b of S.sections){
-   const labels=({1:['整层'],2:['西户','东户'],3:['西户','中户','东户'],4:['西边户','西中户','东中户','东边户']})[b.units.length]||b.units.map((_,i)=>'户位 '+(i+1));
+   const labels=b.unitLabels;
    for(let f=1;f<=b.n;f++)for(let u=0;u<b.spans.length;u++){
     if(!S.valid(b,f,u))continue;
     const p=S.point(b,f,u),r=A.analyze(p,date,boxes,1),s=A.check(p,noon,boxes);

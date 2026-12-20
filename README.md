@@ -58,11 +58,11 @@ node build.cjs
 node 八盘地图/serve-web.cjs
 ```
 
-打开 [本地地图](http://127.0.0.1:8178/)。服务只监听本机，按 Ctrl+C 停止。浏览器需支持 WebGL 和 DecompressionStream，建议使用新版 Chrome 或 Edge。
+打开 [本地地图](http://127.0.0.1:8178/)。服务只监听本机，按 Ctrl+C 停止。建议使用支持 WebGL 的新版 Chrome 或 Edge。网站版需要浏览器支持 `DecompressionStream`，离线版内置备用解压程序。
 
 | 想做什么 | 在仓库根目录运行 | 结果 |
 |---|---|---|
-| 只生成离线版 | `node build.cjs offline` | 双击 `八盘地图/00-北京四十八盘日照地图.html`，约 34 MiB |
+| 只生成离线版 | `node build.cjs offline` | 双击 `八盘地图/00-北京四十八盘日照地图.html`，约 28.49 MiB，内置 gzip 解压备用实现 |
 | 只生成网站版 | `node build.cjs web` | `八盘地图/网站版/`，用 HTTP 服务访问，含高清楼位校核 |
 | 打包网站 | 构建网站后运行 `python 八盘地图/work/webzip.py` | 按本次构建清单生成并校验网站 ZIP，需要 Python 3 |
 | 生成微信版 | 先运行 `npm install`，再运行 `node build.cjs wechat` | 生成 `微信小程序完整版/web/`，参见[微信接入说明](微信小程序完整版/README.md) |
@@ -101,6 +101,8 @@ node 八盘地图/serve-web.cjs
 
 运行 `npm test` 检查太阳方向、窗面、直射时段和微信分享路由。修改图片、构建微信版或运行浏览器测试前先执行 `npm install`。网站构建完成后，安装了 Chrome 的环境可运行 `npm run test:web`。
 
-地图数据来自 © OpenStreetMap contributors，相关数据库按 ODbL 1.0 提供。详见[道路与水面](八盘地图/roads/来源.md)和[选点数据覆盖](八盘地图/roads/quick/来源与覆盖.md)。Three.js 保留 MIT 许可。规划图、楼盘资料和图片的权利归各自权利人所有，引用来源见各项目资料页。
+构建离线版后，运行 `node 八盘地图/tests/model-parameters.cjs` 核对 48 个楼盘的模型参数、窗位和户序。加上 `--full` 可逐一复算全部 37,533 个代表窗点的冬至日照。运行 `node 八盘地图/tests/offline-loading.cjs` 可在 Chrome 中检查离线加载、解压回退和户位标注。若要与优化前的单文件比较，将环境变量 `BASELINE_FILE` 设为旧版 HTML 的完整路径，再运行 `node 八盘地图/tests/offline-integrity.cjs`。
+
+地图数据来自 © OpenStreetMap contributors，相关数据库按 ODbL 1.0 提供。详见[道路与水面](八盘地图/roads/来源.md)和[选点数据覆盖](八盘地图/roads/quick/来源与覆盖.md)。Three.js 和离线版使用的 [pako 解压模块](八盘地图/src/vendor/atlas-inflate.js)保留原许可声明。规划图、楼盘资料和图片的权利归各自权利人所有，引用来源见各项目资料页。
 
 > 本项目因个人兴趣开发，数据与效果仅供参考；泪光雨建议您，购房有风险，入场需谨慎

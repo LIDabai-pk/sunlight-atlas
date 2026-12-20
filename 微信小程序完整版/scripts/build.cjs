@@ -93,8 +93,7 @@ function buildView(key) {
     ].join('\n'));
   }
   if (key.startsWith('site-')) {
-    const renderer = "const renderer = new T.WebGLRenderer({canvas,alpha:false,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});";
-    html = patch(html,renderer,renderer+'\n window.releaseAtlasView=()=>{renderer.dispose();renderer.forceContextLoss?.()};');
+    assert.ok(html.includes('window.releaseAtlasScene='),'沙盘缺少资源释放入口 '+key);
     html = patch(html,'const url=URL.createObjectURL(blob);link.href=url;',
       'if(parent.atlasExport?.(link.download,blob))return;\n  const url=URL.createObjectURL(blob);link.href=url;');
     html = shareEngine(html);
@@ -118,11 +117,11 @@ function entry() {
     " if(!['map','minor','qcity','qblocks','gardens'].includes(key))throw Error('资料类型无效');",
     " const r=await fetch(packed[key],{credentials:'same-origin'});",
     " if(!r.ok)throw Error(key+' '+r.status);",
-    " if(key==='map'||key==='minor')return JSON.stringify(restoreRoads(new Uint8Array(await r.arrayBuffer())));",
+    " if(key==='map'||key==='minor')return restoreRoads(new Uint8Array(await r.arrayBuffer()));",
     ' return r.text();','}',''
   ].join('\n'));
   html = patch(html,'请检查网络连接，并使用支持解压的浏览器通过网站地址访问。离线请打开单文件版。','请检查网络后重试。如果问题持续，请更新微信或浏览器。');
-  html = patch(html,'viewer.contentWindow?.releaseQuickView?.();','viewer.contentWindow?.releaseQuickView?.();\n   viewer.contentWindow?.releaseAtlasView?.();');
+  assert.ok(html.includes('viewer.contentWindow?.releaseAtlasScene?.();'),'路由缺少沙盘回收步骤');
   html = patch(html,"if(viewer.contentDocument.querySelector('#ranks'))","if(viewer.contentDocument?.querySelector('#ranks'))");
   html = patch(html,/ let html;try\{html=await unpack\(key\)[\s\S]+?(?= const params=new URLSearchParams\(query\);)/,
     " if(!packed[key])throw Error('没有此页面');\n");

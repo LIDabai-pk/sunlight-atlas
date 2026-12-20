@@ -28,6 +28,12 @@ globalThis.Site=(()=>{
    const b={x,y,w,d,n,h,base,phase,angle,r,c:Math.cos(r),s:Math.sin(r),front,main,cores,spans,pieces,units:spans,
      id,uid:id,no:id,title:name,name,parent:id,top:base+h,homeH:h,zero:base,grade:base,shoulder:main,pitch:C.floorPitch?.[id]??h/n,rear:0};
    b.first=C.firstPitch?.[id]??b.pitch;
+   // 户位和窗带沿楼栋局部 +x 排列，转角楼的 +x 可能指北。
+   const dir=((axis+angle)%360+360)%360;
+   b.order=['西东','南北','东西','北南'][Math.floor((dir+45)/90)%4];
+   const [start,end]=b.order;
+   b.unitLabels=({1:['整层'],2:[start+'户',end+'户'],3:[start+'户','中户',end+'户'],
+     4:[start+'边户',start+'中户',end+'中户',end+'边户']})[count]||spans.map((_,i)=>'户位 '+(i+1));
    b.merged=C.mergedUnits?.[id]||{};
    b.mergedGroup=(f,u)=>b.merged[f]?.find(g=>g.includes(u));
    b.upper=C.setbacks?.[id];
@@ -37,7 +43,10 @@ globalThis.Site=(()=>{
      if(comb)return comb[0]===u?'合户':'已合并';
      if(b.upper&&f>b.upper.after){
        if(!valid(b,f,u))return '退台';
-       return u<b.spans.length/2?'西侧户':'东侧户';
+       // 仅两端均退台且各保留一个点时按两侧称呼，单侧退台保留原编号。
+       if(b.upper.left&&b.upper.right&&spans.filter((_,i)=>valid(b,f,i)).length===2)
+         return (spans.findIndex((_,i)=>valid(b,f,i))===u?start:end)+'侧户';
+       return '户位 '+(u+1);
      }
    };
    for(const [f,groups] of Object.entries(b.merged)){

@@ -1,6 +1,6 @@
 'use strict';
 // 静态站点始终保留高清校核图，按需加载。
-const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib'),vm=require('node:vm');
+const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib');
 const assert=require('node:assert/strict'),hash=b=>require('node:crypto').createHash('sha256').update(b).digest('hex').slice(0,18);
 const read=p=>fs.readFileSync(path.join(__dirname,p),'utf8').replace(/^\uFEFF/,'');
 const output=path.join(__dirname,'网站版'),assets=path.join(output,'assets');
@@ -21,23 +21,7 @@ function store(category,prefix,ext,bytes){
 }
 const codec=read('src/web-codec.js');
 const thumbnail=require('./src/thumbnails.cjs');
-const restoreRoads=vm.runInNewContext(codec+'\nrestoreRoads',{TextDecoder});
-function packRoads(m){
- const pairs=Object.entries(m.groups||m);
- const header=Buffer.from(JSON.stringify({keys:pairs.map(([k,l])=>[k,l.length]),labels:m.labels}));
- const out=[];
- function write(x){while(x>127){out.push(128|(x&127));x>>>=7}out.push(x)}
- write(header.length);out.push(...header);
- for(const [,lines] of pairs)for(const p of lines){
-  write(p.length);
-  for(let i=0;i<p.length;i++){
-   const d=p[i]-(i<2?0:p[i-2]);write(((d<<1)^(d>>31))>>>0);
-  }
- }
- const binary=Buffer.from(out);
- assert.equal(JSON.stringify(restoreRoads(binary)),JSON.stringify(m),'坐标无损往返不一致');
- return binary;
-}
+const {packRoads}=require('./src/road-pack.cjs');
 let shared;
 for(const [key,raw] of Object.entries(files)){
  const category=key.split('-')[0];old[category]=(old[category]||0)+raw.length;
@@ -80,10 +64,9 @@ let home=render(links);
 home=swap(home,home.slice(home.indexOf("const packed=JSON.parse("),home.indexOf('const byId=')),codec+'\n'+read('src/web-loader.js')+'\n');
 home=swap(home,'<img width="640" height="453" src="data:image/webp;base64,','<img loading="lazy" width="640" height="453" src="');
 home=swap(home,'if(z>13){','if(z>13 && (z>base*1.02||tiles.residential)){');
-home=swap(home,"Object.assign(tiles,compile(JSON.parse(t)));repaint()})","Object.assign(tiles,compile(JSON.parse(t)));repaint()}).catch(()=>{minorLoading=false})");
 home=swap(home,"let html=await unpack(key);","let html;try{html=await unpack(key)}catch(e){if(turn!==serial)return;throw e}");
 home=swap(home,"await bootMap();if(turn===serial)","try{await bootMap()}catch(e){mapReady=null;if(turn!==serial)return;throw e}if(turn===serial)");
-home=swap(home,"请用支持文件解压的新版 Chrome 或 Edge 打开本地网页。","请检查网络连接，并使用支持解压的浏览器通过网站地址访问。离线请打开单文件版。");
+home=swap(home,"请确认已保存完整的 HTML 文件，并用新版浏览器打开。","请检查网络连接，并使用支持解压的浏览器通过网站地址访问。离线请打开单文件版。");
 home=swap(home,"<button>回到地图</button>","<button>重试</button><button>回到地图</button>");
 home=swap(home,"q('wait').querySelector('button').onclick=()=>go('map')","q('wait').querySelector('button').onclick=()=>route().catch(report);q('wait').querySelector('button:last-child').onclick=()=>go('map')");
 home=swap(home,'<head>','<head><link rel="icon" href="data:,">');

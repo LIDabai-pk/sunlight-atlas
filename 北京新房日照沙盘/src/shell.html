@@ -255,16 +255,16 @@ aside{background:white;border-left:1px solid #e3e7e9;overflow-y:auto;scrollbar-w
   <div id="world">
    <canvas id="map" aria-label="可拖动旋转、滚轮缩放的日照沙盘，点选楼栋查看分析"></canvas>
    <div id="labels"></div>
-   <div id="marker" title="所选南窗测点"></div>
+   <div id="marker" title="所选窗位测点"></div>
   </div>
   <div class="mapswitch">
-   <div class="modes float"><button id="persp" class="active"><i data-icon="cube"></i>三维<span class="v9long" style="margin-left:-.45em">沙盘</span></button><button id="plan"><i data-icon="plan"></i>总平面</button><button id="facade" title="单独查看所选楼栋"><i data-icon="building"></i>立面</button><button id="outlook" title="从所选南窗向外看"><i data-icon="outV9"></i>窗外</button></div>
+   <div class="modes float"><button id="persp" class="active"><i data-icon="cube"></i>三维<span class="v9long" style="margin-left:-.45em">沙盘</span></button><button id="plan"><i data-icon="plan"></i>总平面</button><button id="facade" title="单独查看所选楼栋"><i data-icon="building"></i>立面</button><button id="outlook" title="从所选窗位向外看"><i data-icon="outV9"></i>窗外</button></div>
    <div class="layers"><button class="float" id="layers" aria-expanded="false"><i data-icon="layers"></i>图层<i data-icon="down"></i></button>
     <div class="popover" id="layerMenu" hidden>
      <label>楼号标注<input type="checkbox" id="showLabels" checked></label>
      <label id="greenLabel">景观树木<input type="checkbox" id="green" checked></label>
      <label>周边建筑遮挡<input type="checkbox" id="context" checked></label>
-     <label>立面细部遮挡<input type="checkbox" id="relief" checked></label><label>出檐（估算）<select id="eaves" style="width:92px"><option value="0">关闭</option><option value="0.6" selected>0.6 米</option><option value="1.2">1.2 米</option><option value="1.8">1.8 米</option></select></label><p>南侧商办区按 629 地块规划方案建模。细部开关控制窗台、腰线和竖框的遮挡，挑檐尺寸为估计值。</p>
+     <label>立面细部遮挡<input type="checkbox" id="relief" checked></label><label>出檐（估算）<select id="eaves" style="width:92px"><option value="0">关闭</option><option value="0.6" selected>0.6 米</option><option value="1.2">1.2 米</option><option value="1.8">1.8 米</option></select></label><p>周边建筑范围见本盘模型说明。细部开关控制窗台、腰线和竖框的遮挡，挑檐尺寸为估计值。</p>
     </div>
    </div>
   </div>
@@ -340,9 +340,9 @@ aside{background:white;border-left:1px solid #e3e7e9;overflow-y:auto;scrollbar-w
      </div>
 
      <div id="levelNote" hidden></div>
-     <div class="unitslabel">户位 · 西至东<span id="metrics"></span></div>
+     <div class="unitslabel"><div id="unitOrder">户位</div><span id="metrics"></span></div>
      <div id="units"></div>
-     <label id="samplePos">南窗测点<select id="sampleV9" title="模型中的玻璃窗带中心，按从西到东编号，实际窗位待核"></select></label>
+     <label id="samplePos">窗位测点<select id="sampleV9" title="模型中的玻璃窗带中心，沿立面依次编号，实际窗位待核"></select></label>
   <div id="openwarn" hidden></div>
     </div>
     <div class="section analysis">
@@ -362,12 +362,12 @@ aside{background:white;border-left:1px solid #e3e7e9;overflow-y:auto;scrollbar-w
       <strong id="duration">—</strong>
      </div>
      <div class="intervalHead">直射时段<span id="intervalCount"></span></div>
-     <div id="sunbar" title="橙色为所选南窗直射时段"></div>
+     <div id="sunbar" title="橙色为所选窗位直射时段"></div>
      <div id="intervals"></div>
      <div id="eaveTip" hidden></div>
      <button id="compare"><i data-icon="chart"></i>逐层日照对比<i data-icon="right"></i></button>
     </div>
-    <div class="disclaim"><i data-icon="info"></i><span id="v9note">按南窗中点估算，仅供参考</span></div>
+    <div class="disclaim"><i data-icon="info"></i><span id="v9note">按窗位中点估算，仅供参考</span></div>
    </div>
  </aside>
 </main>

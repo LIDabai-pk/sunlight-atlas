@@ -33,7 +33,7 @@ document.querySelectorAll('i[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.
 'use strict';
 const $=id=>document.getElementById(id),S=Site,DEG=Math.PI/180,hh=n=>String(n).padStart(2,'0'),clock=h=>tm(Math.round(60*h)),tm=m=>hh(Math.floor(m/60))+':'+hh(m%60),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),beijing=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
 const dateCN=d=>Number(d.slice(0,4))+' 年 '+Number(d.slice(5,7))+' 月 '+Number(d.slice(8))+' 日';
-const tagUnit=b=>({1:['整层'],2:['西户','东户'],3:['西户','中户','东户'],4:['西边户','西中户','东中户','东边户']})[b.units.length]||b.units.map((_,i)=>'户位 '+(i+1));
+const tagUnit=b=>b.unitLabels;
 const unitLabel=(b,u,f)=>b.specialLabel(f,u)??tagUnit(b)[u];
 const spanText=h=>{const m=Math.round(h*60);return h>0&&h<1/60?'不足1分钟':Math.floor(m/60)+'小时'+hh(m%60)+'分'};
 const rangeText=([a,b])=>b-a<1/60?clock((a+b)/2)+' 附近约 '+Math.max(1,Math.round((b-a)*3600))+' 秒':clock(a)+' – '+clock(b);
@@ -127,6 +127,7 @@ function fields(){
  note.hidden=false;
  note.innerHTML='<span>朝向 '+S.bearing(b).toFixed(1)+'°</span><span>层距约 '+Number((model.floor===1?(a.first??a.pitch):a.pitch).toFixed(2))+' m</span><span>窗心高约 '+(pt().z-b.grade).toFixed(2)+' m</span>';
  note.title='窗心高度相对住宅底面估算，住宅底面相对标高 '+b.zero.toFixed(2)+' m';
+ $('unitOrder').textContent='户位 · '+b.order[0]+'至'+b.order[1];
  $('metrics').textContent=(top?'顶层退台':'共 '+b.n+' 层')+' · 高 '+b.h+' m';
  $('units').replaceChildren();$('units').classList.toggle('six',b.units.length>4);$('units').style.gridTemplateColumns='repeat('+(b.units.length>4?Math.ceil(b.units.length/2):b.units.length)+',1fr)';
  b.spans.forEach((span,i)=>{
@@ -141,7 +142,10 @@ function fields(){
    label.classList.toggle('sel',b.id===model.selected);label.setAttribute('aria-pressed',b.id===model.selected?'true':'false')
  }
  $('openwarn').hidden=!b.spans.some((_,i)=>!S.valid(b,model.floor,i));
- $('openwarn').textContent=b.merged[model.floor]?'按顶层合户推定，整层只计一次。默认取西侧代表窗，可在「窗外」切换两侧窗带。':b.upper&&model.floor>b.upper.after?'两端退台。此层按两户各选一个代表窗点，实际户型开间待核。':'灰色户位未设住宅测点，具体位置见模型说明。';
+ const upper=b.upper&&model.floor>b.upper.after;
+ const side=upper&&(b.upper.left&&b.upper.right?'两端':b.order[b.upper.left?0:1]+'侧');
+ const count=b.spans.filter((_,i)=>S.valid(b,model.floor,i)).length;
+ $('openwarn').textContent=b.merged[model.floor]?'按顶层合户推定，整层只计一次。默认取西侧代表窗，可在「窗外」切换两侧窗带。':upper?side+'退台。本层设 '+count+' 个代表窗点，实际户型开间待核。':'灰色户位未设住宅测点，具体位置见模型说明。';
 }
 function choose(id,fromList=false){
  const old=current();model.selected=id;const b=current();
@@ -270,7 +274,7 @@ function draw(){
     const target=engine.pick(mx,my);
     $('marker').hidden=Boolean(target&&target!==model.selected);
  }
- position($('marker'),mx,my);$('marker').title=current().name+' '+model.floor+' 层 '+unitLabel(current(),model.unit,model.floor)+'南窗';
+ position($('marker'),mx,my);$('marker').title=current().name+' '+model.floor+' 层 '+unitLabel(current(),model.unit,model.floor)+'窗位';
  const bearingAngle=angle=>eye?angle+S.axis*DEG-eye.yaw:Math.atan2(Math.sin(angle+S.axis*DEG+view.az),Math.cos(angle+S.axis*DEG+view.az)*Math.sin(view.el));
  $('north').style.transform='rotate('+bearingAngle(0)+'rad)';
  $('bearing').style.transform='rotate('+bearingAngle(sun.azimuth*DEG)+'rad)';
@@ -562,13 +566,15 @@ function renewSample(){
   const choices=v9Bays(current(),model.unit,model.floor);
   if(model.sample>=choices.length)model.sample=-1;
   const el=$('sampleV9');
+  const [start,end]=current().order;
+  el.title='模型中的玻璃窗带中心，按从'+start+'到'+end+'编号，实际窗位待核';
   el.replaceChildren(new Option(sampleName(-1)+' · 默认','-1'));
   choices.forEach((a,i)=>{
-    const loc=i===0?' · 最西':i===choices.length-1?' · 最东':'';
+    const loc=i===0?' · 最'+start:i===choices.length-1?' · 最'+end:'';
     el.add(new Option(sampleName(i)+loc,String(i)));
   });
   el.value=String(model.sample);
-  $('v9note').textContent=model.sample<0?'南窗位置、户序和面宽为估算，仅供参考':'按模型窗带中心估算，实际窗位待核';
+  $('v9note').textContent=model.sample<0?'窗位、户序和面宽为估算，仅供参考':'按模型窗带中心估算，实际窗位待核';
 }
 $('sampleV9').onchange=e=>{model.sample=Number(e.target.value);fields();analyze()};
 seasonControl.onchange=()=>{render();notify(seasonControl.value==='auto'?'园林随模拟日期换季':'景观已切换为'+v9SeasonName[seasonNow()]+'，日照仍按所选日期计算')};

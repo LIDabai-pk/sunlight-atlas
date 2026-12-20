@@ -7,6 +7,7 @@ const enable=require('./walk/enable.cjs'),landscape=require('./gardens/integrate
 const skins=require('./src/facades.cjs');
 const thumbnail=require('./src/thumbnails.cjs');
 const notice=require('./src/notice.cjs');
+const scenePerformance=require('./src/scene-performance.cjs');
 const read=(...p)=>fs.readFileSync(path.resolve(__dirname,...p),'utf8').replace(/^\uFEFF/,'');
 const obj=(o)=>JSON.stringify(o).replaceAll('<','\\u003c');
 function roads(keys){
@@ -74,7 +75,7 @@ function buildAtlas({draft=false,includePlans=false}={}){
   }
   if(!logo)logo=html.match(/<div class="brand">\s*(<svg[\s\S]+?<\/svg>)/)[1];
   if(!includePlans)html=html.replace('楼位校核页可叠加图纸。','');
-  const out=adapt(html,'site');
+  const out=scenePerformance(adapt(html,'site'),id);
   for(const token of ['switchSite','id="outlook"','id="walk"','id="siteMenu"','id="atlasMap"'])if(!out.includes(token))throw Error(id+' missing '+token);
   add('site-'+id,out)
  }
@@ -107,7 +108,7 @@ if(require.main===module){
   if(page===html)throw Error('未找到渲染库 '+key);
   pack[key]=encode(page);
  }
- const result=render(pack);
+ const result=require('./src/offline.cjs').renderOffline(pack,render,read);
  const save=(file,value)=>fs.writeFileSync(path.join(__dirname,file),value);
  if(draft){fs.mkdirSync(path.join(__dirname,'work/topten'),{recursive:true});save('work/topten/draft.html',result)}
  else{
