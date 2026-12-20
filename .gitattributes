@@ -1,8 +1,6 @@
-# 资源指纹和冬至计算缓存依赖源文件的字节，跨平台检出时保留原换行。
-* -text
+# 保留单文件内嵌资源的原始字节，避免为成品生成大型文本差异。
+*.html binary
 *.jpg binary
-*.png binary
-*.webp binary
-*.glb binary
-*.geojson -diff
-*.min.js -diff
+*.md text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
