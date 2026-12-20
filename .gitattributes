@@ -2,5 +2,7 @@
 *.html binary
 *.jpg binary
 *.md text eol=lf
+*.cjs text eol=lf
+*.cmd text eol=crlf
 .gitattributes text eol=lf
 .gitignore text eol=lf
