@@ -27,3 +27,6 @@ tencent-config.js
 !/docs/mobile-winter.jpg
 !/docs/mobile-walk.jpg
 !/docs/mobile-outlook.jpg
+
+!/edgeone.json
+!/build-edgeone.cjs

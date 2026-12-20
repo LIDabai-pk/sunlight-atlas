@@ -1,0 +1,5 @@
+{
+  "installCommand": "node --version",
+  "buildCommand": "node build-edgeone.cjs",
+  "outputDirectory": "./edgeone-site"
+}
