@@ -1,8 +1,8 @@
 # Sunlight Atlas · 北京日照图鉴
 
-**[下载北京 48 盘日照地图（HTML，28.49 MiB）](https://github.com/LIDabai-pk/sunlight-atlas/raw/refs/heads/main/%E5%85%AB%E7%9B%98%E5%9C%B0%E5%9B%BE/00-%E5%8C%97%E4%BA%AC%E5%9B%9B%E5%8D%81%E5%85%AB%E7%9B%98%E6%97%A5%E7%85%A7%E5%9C%B0%E5%9B%BE.html)**　·　[下载 ZIP](https://github.com/LIDabai-pk/sunlight-atlas/archive/refs/heads/main.zip)
+**[下载北京 48 盘日照地图（ZIP）](https://github.com/LIDabai-pk/sunlight-atlas/archive/refs/heads/main.zip)**
 
-下载后用 Chrome 或 Edge 打开 [00-北京四十八盘日照地图.html](八盘地图/00-北京四十八盘日照地图.html)。如果下载了 ZIP，先解压，再打开「八盘地图」目录里的 HTML。地图、楼栋模型、园林和日照数据均已内嵌，单独复制这一个文件就能离线使用。
+解压后，用 Chrome 或 Edge 打开「八盘地图」目录里的 [00-北京四十八盘日照地图.html](八盘地图/00-北京四十八盘日照地图.html)。地图、楼栋模型、园林和日照数据均已内嵌。只需保留这一个 HTML 文件（28.49 MiB），即可离线使用。
 
 冬至下午两点，前排楼的影子会落到几层？同一栋楼，东边户和西边户分别什么时候能晒到太阳？
 
