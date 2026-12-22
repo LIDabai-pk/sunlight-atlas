@@ -23,6 +23,7 @@ async function start(port = 0, {single = false} = {}) {
     return { ...await require('./serve-tencent.cjs')(port), edition: '腾讯地图分包版' };
   }
   const html = path.join(__dirname, page);
+  const extra = fs.existsSync(path.join(__dirname, 'local-buildings.cjs')) ? require('./local-buildings.cjs')() : null;
   fs.accessSync(html, fs.constants.R_OK);
   const server = http.createServer((req, res) => {
     const here = ':' + server.address().port;
@@ -31,14 +32,18 @@ async function start(port = 0, {single = false} = {}) {
     res.setHeader('Cache-Control','no-store');
     res.setHeader('Cross-Origin-Resource-Policy','same-origin');
     if (!['127.0.0.1'+here, 'localhost'+here].includes(req.headers.host) ||
-        !['GET','HEAD'].includes(req.method) ||
-        !['/', '/index.html', '/'+encodeURIComponent(page), '/tencent-config.js'].includes(file)) {
+        !['GET','HEAD'].includes(req.method)) {
+      res.writeHead(404).end();
+      return;
+    }
+    if (extra?.serve(req,res,file)) return;
+    if (!['/', '/index.html', '/'+encodeURIComponent(page), '/tencent-config.js'].includes(file)) {
       res.writeHead(404).end();
       return;
     }
     try {
       const js = file === '/tencent-config.js';
-      const config = js ? readConfig() : null;
+      const config = js ? Buffer.concat([readConfig(),extra?.config||Buffer.alloc(0)]) : null;
       res.writeHead(200, {
         'Content-Type': (js ? 'text/javascript' : 'text/html') + '; charset=utf-8',
         'Content-Length': js ? config.length : fs.statSync(html).size
