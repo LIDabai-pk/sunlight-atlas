@@ -17,6 +17,9 @@ tencent-config.js
 !/docs/
 /docs/*
 !/docs/beijing-map.jpg
+!/docs/shanghai-map.jpg
+!/docs/hangzhou-map.jpg
+!/docs/shanghai-qiantan.jpg
 !/docs/custom-buildings.jpg
 !/docs/custom-shadows.jpg
 !/docs/guanchen-east.jpg
